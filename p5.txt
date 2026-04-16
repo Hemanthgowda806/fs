@@ -1,0 +1,122 @@
+App.js 
+import React, { useState } from 'react'; 
+import './App.css'; 
+ 
+const App = () => { 
+  const [question, setQuestion] = useState(''); 
+  const [answer, setAnswer] = useState(''); 
+ 
+  const handleClick = (value) => { 
+    if (value === '=') { 
+      try { 
+        setAnswer(eval(question) || "Math Error"); 
+        setQuestion(''); 
+      } catch { 
+        setAnswer("Math Error"); 
+      } 
+    } else if (value === 'C') { 
+      setQuestion(''); 
+      setAnswer(''); 
+    } else if (value === 'CE') { 
+      setQuestion(question.slice(0, -1)); 
+    } else { 
+      setQuestion(question + value); 
+    } 
+  }; 
+  const buttons = ['1','2','3','4','5','6','7','8','9','
+','.','0','=','*','C','CE','/']; 
+ 
+  return ( 
+  <div className="calculator"> 
+    <h2>React Calculator</h2> 
+ 
+    <div className="screen"> 
+      <input type="text" value={question} readOnly /> 
+      <input type="text" value={answer} readOnly /> 
+    </div> 
+ 
+    <div className="buttons"> 
+      {buttons.map((btn) => ( 
+        <button key={btn} onClick={() => handleClick(btn)}> 
+          {btn} 
+        </button> 
+      ))} 
+    </div> 
+ 
+  </div> 
+); 
+}; 
+ 
+export default App; 
+ 
+App.cs 
+ 
+body { 
+    display:flex; 
+    justify-content: center; 
+    align-items: center; 
+    height: 100vh; 
+    background-color: #f1f5f9;  /* soft light gray */ 
+    font-family: Arial, Helvetica, sans-serif;   
+} 
+ 
+/* Calculator Container */ 
+.calculator { 
+    width:300px; 
+    background:#1e293b;   /* dark slate */ 
+    padding: 30px; 
+    border-radius: 10px; 
+    box-shadow: 0 6px 12px rgba(0,0,0,0.2); 
+    text-align: center; 
+    color: #ffffff; 
+} 
+ 
+h2{ 
+  margin-bottom: 10px; 
+} 
+ 
+/* Screen */ 
+.screen { 
+  display:flex; 
+  flex-direction: column; 
+  margin-bottom: 10px; 
+} 
+ 
+.screen input{ 
+    width:100%; 
+    padding:10px; 
+    font-size:1.2em; 
+    text-align:right; 
+    margin-bottom: 5px; 
+    border:1px solid #cbd5f5; 
+    border-radius:5px; 
+    background:#f8fafc;   /* light display */ 
+    color:#111827; 
+} 
+ 
+/* Buttons Grid */ 
+.buttons{ 
+    display:grid; 
+    grid-template-columns: repeat(4,1fr); 
+    gap:5px; 
+} 
+ 
+/* Buttons */ 
+button{ 
+  padding:15px; 
+  font-size:1.2em; 
+  border:none; 
+  background: #e2e8f0;   /* light gray */ 
+  cursor:pointer; 
+  border-radius:5px; 
+  transition:background 0.2s; 
+} 
+ 
+/* Hover */ 
+button:hover{ 
+background: #cbd5f5; 
+} 
+/* Click */ 
+button:active{ 
+background: #94a3b8; 
+}
